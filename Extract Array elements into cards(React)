@@ -1,0 +1,25 @@
+import { useState } from 'react'
+import heroImg from './assets/hero.png'
+import reactLogo from './assets/react.svg'
+import viteLogo from './assets/vite.svg'
+import './App.css'
+import FirstComponent from './FirstComponent';
+import SecondComponent from './SecondComponent';
+
+function App() {
+  let Data=["Hockey","Cricket","Football","VolleyBall"]
+  
+  return (
+    <>
+      <div className='Parent'>
+        {Data.map((ele)=>
+            (
+              <div className='child'>{ele}</div>
+            )
+        )}
+      </div>
+    </>
+  )
+}
+
+export default App
