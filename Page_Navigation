@@ -1,0 +1,44 @@
+import { useState } from 'react'
+import heroImg from './assets/hero.png'
+import reactLogo from './assets/react.svg'
+import viteLogo from './assets/vite.svg'
+import './App.css'
+import FirstComponent from './FirstComponent';
+import SecondComponent from './SecondComponent';
+import Home from './Home';
+import Product from './Product';
+import About from './About';
+import Error from './Error'
+import {BrowserRouter, Routes, Route} from 'react-router-dom';
+
+function App() {
+ 
+  return (
+    <>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<Home/>}></Route>
+          <Route path="/Product-page" element={<Product/>}></Route>
+          <Route path="/About-page" element={<About/>}></Route>
+          <Route path="*" element={<Error/>}></Route>
+        </Routes>
+      </BrowserRouter>
+    </>
+  )
+}
+
+export default App
+----------------------------------------------------------------------------------------
+import React from "react";
+import { Link } from "react-router-dom";
+
+function Home(){
+    return(
+        <>
+            <h1>Home Page</h1>
+            <Link to="/product-page">Go to product page</Link>
+        </>
+    )
+}
+
+export default Home;
