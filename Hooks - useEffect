@@ -1,0 +1,50 @@
+import { useState,useEffect } from 'react'
+import heroImg from './assets/hero.png'
+import reactLogo from './assets/react.svg'
+import viteLogo from './assets/vite.svg'
+import './App.css'
+
+function App() {
+  const[myVal,SetmyVal]=useState(0);
+
+  const[Products,setProducts]=useState([
+    {'Name':'Television','Price':'7500'},
+    {'Name':'Refrigerator','Price':'6300'},
+    {'Name':'Air-Conditioner','Price':'3800'}
+  ]);
+
+  function Delete(delInd){
+      let arr=Products.filter((ele,index)=>(
+        index!=delInd
+      ))
+      setProducts(arr)
+  }
+
+  function myValue(){
+    SetmyVal(myVal+1);
+  }
+
+  useEffect(()=>{
+    console.log("Changed!!")
+  },[myVal])
+  
+  return (
+    <>
+      <div className='Parent'>
+          {Products.map((ele,index)=>{
+          return(
+            <div className='child'>
+              <div>Name:{ele.Name}</div>
+              <div>Name:{ele.Price}</div>
+              <button onClick={()=>Delete(index)}>Delete</button>
+            </div>
+          )
+        })}
+      </div>
+
+      <button onClick={myValue}>Click Me:{myVal}</button>   
+    </>
+  )
+}
+
+export default App
