@@ -1,0 +1,60 @@
+import { useState } from 'react'
+import heroImg from './assets/hero.png'
+import reactLogo from './assets/react.svg'
+import viteLogo from './assets/vite.svg'
+import './App.css'
+
+function App() {
+  const[X,setX]=useState(0);
+
+  function count(){
+    setX(X+1);
+  }
+  return (
+    <>
+      <button onClick={count}>Click me</button>
+      <p>Count: {X}</p>
+    </>
+  )
+}
+
+export default App
+------------------------------------------------------------------------------------
+import { useState } from 'react'
+import heroImg from './assets/hero.png'
+import reactLogo from './assets/react.svg'
+import viteLogo from './assets/vite.svg'
+import './App.css'
+
+function App() {
+  const[Products,setProducts]=useState([
+    {'Name':'Television','Price':'7500'},
+    {'Name':'Refrigerator','Price':'6300'},
+    {'Name':'Air-Conditioner','Price':'3800'}
+  ]);
+
+  function Delete(delInd){
+      let arr=Products.filter((ele,index)=>(
+        index!=delInd
+      ))
+      setProducts(arr)
+  }
+  
+  return (
+    <>
+      <div className='Parent'>
+          {Products.map((ele,index)=>{
+          return(
+            <div className='child'>
+              <div>Name:{ele.Name}</div>
+              <div>Name:{ele.Price}</div>
+              <button onClick={()=>Delete(index)}>Delete</button>
+            </div>
+          )
+        })}
+      </div>   
+    </>
+  )
+}
+
+export default App
